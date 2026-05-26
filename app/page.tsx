@@ -21,7 +21,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Heart, Coffee, Film, Utensils, Clock } from "lucide-react";
+import { Heart, Coffee, Film, Utensils, Clock , Footprints , Building2 ,  Sunset , Landmark , Sandwich , Building , Sparkle , PartyPopper } from "lucide-react";
+
+
 import confetti from "canvas-confetti";
 import ThemedCard from "@/components/ThemedCard";
 import Sparkles from "@/components/Sparkles";
@@ -38,7 +40,6 @@ interface Answers {
   movie: string;
   excitement: number;
 }
-
 
 const HeartBackground = dynamic(() => import("@/components/HeartBackground"), {
   ssr: false,
@@ -96,7 +97,7 @@ export default function EnchantingDateProposalApp() {
     
     <motion.div key="step0" className="text-center" {...fadeInUp}>
       <h1 className="text-4xl sm:text-5xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-rose-500">
-        Will you go on a date with me?
+        ¿Te gustaría tener en una cita conmigo?
       </h1>
       <motion.img
         initial={{ opacity: 0, scale: 0.8 }}
@@ -114,7 +115,7 @@ export default function EnchantingDateProposalApp() {
           }}
           className="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105"
         >
-          Yes, I&apos;d love to!
+          Sí, me encantaría!
         </Button>
         <Dialog>
           <DialogTrigger asChild>
@@ -128,10 +129,10 @@ export default function EnchantingDateProposalApp() {
           <DialogContent className="bg-pink-50 border-2 border-pink-300">
             <DialogHeader>
               <DialogTitle className="text-2xl font-bold text-pink-600">
-                There is no &quot;NOOOOOO&quot;
+                Ohh por qué no? Prueba otra vez...
               </DialogTitle>
               <DialogDescription className="text-lg text-pink-500">
-                You must come with me!
+                ¡Tienes que venir conmigo!
               </DialogDescription>
             </DialogHeader>
             <motion.img
@@ -149,7 +150,7 @@ export default function EnchantingDateProposalApp() {
               }}
               className="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105"
             >
-              Okay, I&apos;ll come!
+              ¡Vale, me has convencido!
             </Button>
           </DialogContent>
         </Dialog>
@@ -160,7 +161,7 @@ export default function EnchantingDateProposalApp() {
     <motion.div key="step1" className="text-center" {...fadeInUp}>
       <StepCard stepNumber={1} totalSteps={6}>
       <h2 className="text-4xl sm:text-5xl font-playfair font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">
-        YEYYYYYYYY, WHEN SHALL WE GO?
+        ¡SÍIIIIIIII! ¿CUÁNDO VAMOS?
       </h2>
       <motion.img
         initial={{ opacity: 0, scale: 0.8 }}
@@ -223,7 +224,7 @@ export default function EnchantingDateProposalApp() {
         disabled={!answers.date || !answers.time}
         className="bg-gradient-to-r from-pink-500 to-rose-500 hover:brightness-95 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
       >
-        <Clock className="mr-2 h-5 w-5" /> Set our date!{" "}
+        <Clock className="mr-2 h-5 w-5" /> Quiero esta cita!{" "}
         <Heart className="ml-2 h-5 w-5" />
       </Button>
       </StepCard>
@@ -233,15 +234,16 @@ export default function EnchantingDateProposalApp() {
     <motion.div key="step2" className="text-center" {...fadeInUp}>
       <StepCard stepNumber={2} totalSteps={6}>
       <h2 className="text-4xl sm:text-5xl font-playfair font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">
-        What shall we feast on, my dear?
+        ¿De qué vamos a darnos el festín, cariño?
       </h2>
       <div className="grid grid-cols-2 gap-4 md:gap-6 mb-8">
         {[
-          { name: "Lasagna", icon: <Utensils className="w-6 h-6" /> },
-          { name: "Chicken Pie", icon: <Utensils className="w-6 h-6" /> },
-          { name: "Chicken Shawarma", icon: <Utensils className="w-6 h-6" /> },
-          { name: "Snack Platter", icon: <Coffee className="w-6 h-6" /> },
-          { name: "Mix rice", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Healthy", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Mexicano", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Tapas", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Shusi", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Ramen", icon: <Utensils className="w-6 h-6" /> },
+          { name: "Lo que L. Alejandro decida me encantará :)", icon: <Utensils className="w-6 h-6" /> },
         ].map(({ name, icon }) => (
           <SelectButton
             key={name}
@@ -262,27 +264,25 @@ export default function EnchantingDateProposalApp() {
         disabled={answers.food.length === 0}
         className="bg-gradient-to-r from-pink-500 to-rose-500 hover:brightness-95 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
       >
-        Looks delicious! 🍽️
+        Suena delicioso! 🍽️
       </Button>
       </StepCard>
     </motion.div>,
 
-     
+
     <motion.div key="step3" className="text-center" {...fadeInUp}>
       <h2 className="text-3xl font-semibold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">
-        What shall we watch together?
+        ¿Qué te gustaría hacer juntos?
       </h2>
       <div className="grid grid-cols-2 gap-6 mb-6">
         {[
-          "The Notebook",
-          "La La Land",
-          "Titanic",
-          "Pride and Prejudice",
-          "Anyone But You",
-          "Past Lives",
-          "Love at First Sight",
-          "Through My Window 3",
-          "Something else",
+          "Pasear por la ciudad",
+          "Ver el atardecer",
+          "Ir a un museo",
+          "Hacer un picnic",
+          "Rooftops",
+          "Lo que L. Alejandro decida seguro que me gustará :)",
+          "Quiero proponer algo",
         ].map((movie) => (
           <motion.button
             key={movie}
@@ -290,9 +290,9 @@ export default function EnchantingDateProposalApp() {
             whileTap={{ scale: 0.95 }}
             className="bg-white text-pink-600 hover:bg-pink-100 font-bold py-4 px-6 rounded-lg shadow-md transition-colors duration-300"
             onClick={() => {
-              if (movie === "Something else") {
+              if (movie === "Quiero proponer algo") {
                 const customMovie = prompt(
-                  "What movie would you like to watch?"
+                  "¿Qué te gustaría hacer? Haré todo lo posible por cumplirlo :)"
                 );
                 if (customMovie) handleAnswer("movie", customMovie);
               } else {
@@ -300,18 +300,18 @@ export default function EnchantingDateProposalApp() {
               }
             }}
           >
-            <Film className="mx-auto mb-2" />
+            <PartyPopper className="mx-auto mb-2" />
             {movie}
           </motion.button>
         ))}
       </div>
     </motion.div>,
 
-    
+       
     <motion.div key="step4" className="text-center" {...fadeInUp}>
       <StepCard stepNumber={4} totalSteps={6}>
       <h2 className="text-4xl sm:text-5xl font-playfair font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600">
-        How excited are you for our date?
+        ¿Cómo de emocionada estás por nuestra cita?
       </h2>
       <div className="max-w-lg mx-auto mb-8 p-8 bg-gradient-to-b from-white/80 to-pink-50/60 rounded-2xl shadow-lg border border-pink-100">
         <Slider
@@ -323,8 +323,8 @@ export default function EnchantingDateProposalApp() {
           }
         />
         <div className="flex justify-between mt-6 text-sm text-pink-600 font-semibold">
-          <span>😐 Can&apos;t wait!</span>
-          <span>🤩 Super duper excited!</span>
+          <span>😐 Mucho, no puedo esperar!</span>
+          <span>🤩 Super duper emocionada!</span>
         </div>
       </div>
       <motion.div
@@ -333,7 +333,7 @@ export default function EnchantingDateProposalApp() {
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
       >
-        Excitement level: <span className="text-rose-500">{answers.excitement}%</span>
+        Nivel de emoción: <span className="text-rose-500">{answers.excitement}%</span>
       </motion.div>
       <Button
         onClick={() => {
@@ -342,19 +342,19 @@ export default function EnchantingDateProposalApp() {
         }}
         className="bg-gradient-to-r from-pink-500 to-rose-500 hover:brightness-95 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
       >
-        Let&apos;s make it official! 💕
+        ¡Hagámoslo oficial! 💕
       </Button>
       </StepCard>
     </motion.div>,
 
-     
+
     <motion.div key="step5" className="text-center" {...fadeInUp}>
       <StepCard stepNumber={6} totalSteps={6}>
       <h2 className="text-5xl sm:text-6xl font-playfair font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-rose-500">
-        It&apos;s a date, my love!
+        ¡Tenemos una cita my love!
       </h2>
       <p className="text-lg text-rose-500 mb-3 font-poppins">
-        I can&apos;t wait to see you on:
+        Tengo ganas de verte el:
       </p>
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
@@ -387,10 +387,10 @@ export default function EnchantingDateProposalApp() {
         transition={{ delay: 1, duration: 0.6 }}
         className="mt-8 space-y-3 text-lg text-pink-600 font-poppins"
       >
-        <p className="text-base">We&apos;ll enjoy some delicious <span className="font-semibold">{answers.food.join(", ")}</span>.</p>
-        <p className="text-base">Then we&apos;ll watch <span className="font-semibold italic">&quot;{answers.movie}&quot;</span> together.</p>
+        <p className="text-base">Disfrutaremos de delicioso <span className="font-semibold">{answers.food.join(", ")}</span>.</p>
+        <p className="text-base">Luego haremos un poco de <span className="font-semibold italic">&quot;{answers.movie}&quot;</span> juntos.</p>
         <p className="text-xl font-playfair font-bold mt-6">
-          Your excitement level: <span className="text-rose-600">{answers.excitement}/100</span>
+          Tu nivel de emoción: <span className="text-rose-600">{answers.excitement}/100</span>
         </p>
       </motion.div>
       </StepCard>
@@ -406,7 +406,7 @@ export default function EnchantingDateProposalApp() {
 
       // Send to your email
       try {
-        await fetch('/api/send-response', {
+        await fetch('/api/email', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
